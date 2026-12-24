@@ -9,7 +9,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-07c160.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A522-339933.svg)](https://nodejs.org)
 [![Platform](https://img.shields.io/badge/platform-Web%20%C2%B7%20Android-1f6feb.svg)](#安装)
-[![PRs](https://img.shields.io/badge/PRs-welcome-07c160.svg)](https://github.com)
+[![PRs](https://img.shields.io/badge/PRs-welcome-07c160.svg)](https://github.com/lven010/agent-remote)
+[![CI](https://github.com/lven010/agent-remote/actions/workflows/ci.yml/badge.svg)](https://github.com/lven010/agent-remote/actions/workflows/ci.yml)
 
 </div>
 
@@ -105,7 +106,7 @@ export DEVECO_SERVER_PASSWORD="<deveco serve 的口令>"   # Windows PowerShell:
 ### 从源码运行
 
 ```bash
-git clone <仓库地址>/agent-remote.git   # 发布时替换为真实地址
+git clone https://github.com/lven010/agent-remote.git
 cd agent-remote
 cp config/agents.example.json config/agents.json   # 按需修改
 npm start

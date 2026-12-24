@@ -17,5 +17,5 @@
 - 品牌：`>_A` 标志（深色渐变底 / 透明品牌绿 / 透明单色三个变体，五档安卓密度 + PWA 两档）
 - 工程治理：安全门禁 12 条规则（硬编码地址、密钥、绝对路径、凭据目录、扫描爬取、动态执行等）+ CI
 
-[Unreleased]: https://github.com/<your-name>/agent-remote/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/<your-name>/agent-remote/releases/tag/v0.1.0
+[Unreleased]: https://github.com/lven010/agent-remote/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/lven010/agent-remote/releases/tag/v0.1.0
