@@ -1,0 +1,21 @@
+{
+  "name": "agent-remote",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AgentRemote网关与移动端 PWA",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.mjs --no-pairing",
+    "start:plain": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "hermes:serve": "node scripts/hermes-serve.mjs",
+    "dev:all": "node scripts/dev-all.mjs",
+    "test": "node scripts/gate.mjs && node --test \"test/*.test.mjs\" \"test/smoke.mjs\"",
+    "icons": "node scripts/make-icons.mjs",
+    "stamp": "node scripts/stamp.mjs",
+    "gate": "node scripts/gate.mjs",
+    "test:unit": "node --test \"test/*.test.mjs\" \"test/smoke.mjs\""
+  }
+}

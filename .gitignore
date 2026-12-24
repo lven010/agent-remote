@@ -1,0 +1,9 @@
+node_modules/
+config/agents.json
+android-app/build/
+android-app/dist/
+android-app/keystore/
+web/*.apk
+*.log
+.DS_Store
+.tmp-*/

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AgentRemote · 把电脑上的 AI agent 装进口袋</title>
+<meta name="description" content="AgentRemote 是一个开源的手机端控制台：远程查看与操作电脑上的 AI 编程 agent，agent 仍在你的电脑上运行。" />
+<meta name="theme-color" content="#0b0f14" />
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f14;
+    --bg-soft: #11171f;
+    --card: #131a23;
+    --line: #1f2937;
+    --text: #e6edf3;
+    --dim: #8b98a8;
+    --faint: #5b6878;
+    --green: #07c160;
+    --green-soft: #0d2b1c;
+    --green-line: #1d5c3a;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  code, pre { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+  .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+  /* 背景光斑 */
+  .glow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(560px 320px at 12% -6%, rgba(7,193,96,0.16), transparent 70%),
+      radial-gradient(680px 380px at 88% 4%, rgba(56,132,255,0.12), transparent 70%);
+  }
+  main, header, footer { position: relative; z-index: 1; }
+
+  /* 导航 */
+  header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(11,15,20,0.72); border-bottom: 1px solid rgba(31,41,55,0.6); }
+  nav { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand-mark { width: 26px; height: 26px; display: block; flex: none; }
+  .brand-mark svg { display: block; width: 26px; height: 26px; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--dim); }
+  nav .links a:hover { color: var(--text); }
+  nav .gh {
+    font-size: 13px; padding: 7px 14px; border: 1px solid var(--line);
+    border-radius: 999px; color: var(--dim);
+  }
+  nav .gh:hover { color: var(--text); border-color: #2c3a4c; }
+
+  /* Hero */
+  .hero { padding: 84px 0 64px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--green);
+    border: 1px solid var(--green-line); background: var(--green-soft);
+    padding: 4px 12px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.02em; }
+  h1 .accent { color: var(--green); }
+  .lede { font-size: 17.5px; color: var(--dim); margin: 0 0 28px; max-width: 30em; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px;
+    font-size: 15px; font-weight: 600; border: 1px solid transparent; cursor: pointer;
+  }
+  .btn.primary { background: var(--green); color: #06210f; }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,0.02); }
+  .btn.ghost:hover { border-color: #2c3a4c; }
+  .meta { display: flex; gap: 22px; margin-top: 30px; font-size: 13px; color: var(--faint); flex-wrap: wrap; }
+  .meta b { color: var(--dim); font-weight: 600; }
+
+  /* 手机 mockup */
+  .phone-stage { position: relative; display: flex; justify-content: center; }
+  .phone {
+    width: 316px; height: 640px; border-radius: 40px; padding: 12px;
+    background: linear-gradient(180deg, #1a222d, #0f151d);
+    border: 1px solid #263242;
+    box-shadow: 0 40px 90px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .screen { height: 100%; border-radius: 30px; overflow: hidden; background: #ededed; color: #191919; display: flex; flex-direction: column; }
+  .s-top { padding: 14px 14px 8px; background: #fff; border-bottom: 1px solid #e7e7e7; }
+  .s-title { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; }
+  .s-sub { font-size: 10.5px; color: #7a7a7a; margin-top: 2px; }
+  .s-quota { font-size: 10px; color: #7a7a7a; background: #f2f2f2; border-radius: 999px; padding: 1px 7px; }
+  .s-tabs { display: flex; background: #fff; border-bottom: 1px solid #e7e7e7; }
+  .s-tab { flex: 1; text-align: center; font-size: 11.5px; padding: 8px 0; color: #7a7a7a; position: relative; }
+  .s-tab.on { color: #191919; font-weight: 600; }
+  .s-tab.on::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 22px; height: 2px; background: var(--green); transform: translateX(-50%); border-radius: 2px; }
+  .s-list { flex: 1; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+  .s-card { background: #fff; border-radius: 10px; padding: 9px 11px; }
+  .s-card h4 { margin: 0; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s-card p { margin: 3px 0 0; font-size: 10px; color: #a0a0a0; display: flex; gap: 6px; align-items: center; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: #07c160; }
+  .s-approve { margin: 6px 10px 10px; background: #fff8e8; border: 1px solid #f0d79a; border-radius: 10px; padding: 9px 10px; }
+  .s-approve .t { font-size: 11.5px; font-weight: 700; }
+  .s-approve .d { font-size: 10px; color: #8a7a55; margin-top: 2px; font-family: "JetBrains Mono", monospace; }
+  .s-actions { display: flex; gap: 6px; margin-top: 7px; }
+  .s-actions span { flex: 1; text-align: center; font-size: 10.5px; padding: 4px 0; border-radius: 7px; background: #f1f1f1; color: #555; }
+  .s-actions span.p { background: var(--green); color: #fff; }
+  .s-bar { margin: 8px 10px 10px; height: 3px; border-radius: 3px; background: #e3e3e3; overflow: hidden; position: relative; }
+  .s-bar::after { content: ''; position: absolute; top: 0; bottom: 0; width: 38%; border-radius: 3px; background: var(--green); animation: slide 1.4s ease-in-out infinite; }
+  @keyframes slide { 0% { left: -38%; } 100% { left: 100%; } }
+
+  /* 通用 section */
+  section { padding: 84px 0; }
+  .sec-head { max-width: 640px; margin-bottom: 40px; }
+  .kicker { font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); font-weight: 700; }
+  h2 { font-size: clamp(26px, 3.2vw, 34px); margin: 10px 0 12px; letter-spacing: -0.01em; }
+  .sec-head p { color: var(--dim); margin: 0; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat {
+    background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .feat:hover { transform: translateY(-3px); border-color: #2b3a4d; }
+  .feat .ico {
+    width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+    background: var(--green-soft); border: 1px solid var(--green-line); color: var(--green); margin-bottom: 14px;
+    font-size: 17px;
+  }
+  .feat h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .feat p { margin: 0; color: var(--dim); font-size: 14px; }
+
+  /* 架构 */
+  .arch { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+  .arch-card { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .arch-card pre { max-width: 100%; }
+  .grid-3 > * { min-width: 0; }
+  .subagents { display: grid; grid-template-columns: minmax(0, 252px) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .subagents > * { min-width: 0; }
+  .subagents figure { margin: 0; }
+  .subagents img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); }
+  .subagents figcaption { margin-top: 10px; font-size: 12.5px; color: var(--faint); text-align: center; }
+  .subagents ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .subagents li { background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01)); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; color: var(--dim); font-size: 14.5px; }
+  .subagents li b { display: block; color: var(--text); font-size: 15.5px; margin-bottom: 4px; }
+  .arch-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .arch-row:last-child { margin-bottom: 0; }
+  .pill { display: inline-flex; flex: 0 0 auto; align-items: center; align-self: flex-start; height: 32px; max-height: 32px; font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
+  .pill.phone { border-color: var(--green-line); background: var(--green-soft); color: #7ee2a8; }
+  .pill.gw { border-color: #2f4f7a; background: #0e1a2b; color: #93c5fd; }
+  .pill.agent { border-color: #3b2f5c; background: #171029; color: #c4b5fd; }
+  .arrow { color: var(--faint); font-size: 13px; }
+  .arch-note { color: var(--faint); font-size: 13px; margin-top: 14px; }
+  .stack { display: grid; gap: 10px; }
+  .stack div { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--dim); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,0.015); }
+  .stack b { color: var(--text); font-weight: 600; }
+
+  /* 响应式：窄屏单列，避免横向溢出 */
+  @media (max-width: 960px) {
+    .wrap { width: calc(100% - 32px); }
+    nav .links { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 56px 0 40px; }
+    .hero .phone-stage { order: -1; }
+    .phone { width: min(300px, 82vw); height: 610px; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .subagents { grid-template-columns: 1fr; gap: 24px; }
+    .subagents figure { max-width: 260px; margin: 0 auto; }
+    .arch { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+    section { padding: 56px 0; }
+    .arch-card pre { font-size: 11.5px; }
+  }
+
+  @media (max-width: 420px) {
+    .phone { width: 268px; height: 560px; }
+    h1 { font-size: 30px; }
+    .lede { font-size: 15.5px; }
+    .meta { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#101a22"/><g fill="none" stroke="#3ddc84" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path d="M81 184 L154 220 L81 257"/><path d="M300 300 L365.5 140 L431 300"/><path d="M320 252 H411"/></g><rect x="198" y="353" width="87" height="24" rx="8" fill="#3ddc84"/></svg></span>AgentRemote</a>
+    <div class="links">
+      <a href="#subagents">子代理</a>
+      <a href="#features">特性</a>
+      <a href="#arch">架构</a>
+      <a href="#config">配置</a>
+      <a href="#start">开始使用</a>
+    </div>
+    <a class="gh" href="https://github.com" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">开源 · 本地优先 · 手机只是遥控器</div>
+      <h1>把电脑上的<br /><span class="accent">AI agent</span> 装进口袋</h1>
+      <p class="lede">
+        AgentRemote 是一个手机端控制台：实时查看、发指令、批权限。
+        <strong>agent 仍在你的电脑上运行</strong>，手机只负责收发与控制，代码和密钥不离开你的设备。
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#start">快速开始</a>
+        <a class="btn ghost" href="#features">看看能做什么</a>
+      </div>
+      <div class="meta">
+        <span><b>PWA + APK</b> 两种安装</span>
+        <span><b>多 agent</b> 一个界面</span>
+        <span><b>SSH</b> 接入远程机器</span>
+        <span><b>子代理</b> 不再黑盒</span>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone">
+        <div class="screen">
+          <div class="s-top">
+            <div class="s-title"><span>会话</span><span class="s-quota">94% · 4.7亿</span></div>
+            <div class="s-sub">已连接 · 你的电脑</div>
+          </div>
+          <div class="s-tabs">
+            <div class="s-tab">DevEco Code</div>
+            <div class="s-tab on">Claude Code</div>
+            <div class="s-tab">Hermes</div>
+          </div>
+          <div class="s-list">
+            <div class="s-card"><h4>整理报告设计器 spec</h4><p><span class="dot"></span>进行中 · ~/work/report</p></div>
+            <div class="s-card"><h4>预览栏跳转替代父节点预览</h4><p><span class="dot" style="background:#bbb"></span>空闲 · ~/work/editor</p></div>
+            <div class="s-card"><h4>Run unit tests</h4><p><span class="dot" style="background:#bbb"></span>空闲 · ~/projects/api</p></div>
+            <div class="s-card"><h4>Update changelog</h4><p><span class="dot" style="background:#bbb"></span>空闲 · ~/work/docs</p></div>
+          </div>
+          <div class="s-approve">
+            <div class="t">访问项目外目录</div>
+            <div class="d">~/shared/input.csv</div>
+            <div class="s-actions"><span>拒绝</span><span>始终允许</span><span class="p">允许</span></div>
+          </div>
+          <div class="s-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="subagents">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Sub-agents</div>
+        <h2>子代理不再是黑盒</h2>
+        <p>把 claude 当子代理调用时，任务跑在独立进程里，主会话只留一句结论。AgentRemote 把子代理会话单独列出来，它读什么、跑什么、卡在哪，都能看到。</p>
+      </div>
+      <div class="subagents">
+        <figure>
+          <img src="images/screenshot-subagent.png" alt="子代理会话：思考过程、Bash 调用与「子代理」标记" />
+          <figcaption>子代理会话：思考与工具调用</figcaption>
+        </figure>
+        <ul>
+          <li><b>单独列出</b>subagents/agent-*.jsonl 直接进会话列表，带「子代理」标签，不和主会话混成一条流。</li>
+          <li><b>完整时间线</b>思考过程、每一次工具调用（Bash / Read / Edit）、参数与结果摘要逐条可查。</li>
+          <li><b>只读，不误操作</b>子代理会话不能直接发送，要接着做就回主会话，不会误续写子会话。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Capabilities</div>
+        <h2>一个界面，管住所有 agent</h2>
+        <p>会话、消息、工具调用、审批、额度都在手机上完成；agent 的执行仍然发生在电脑上。</p>
+      </div>
+      <div class="grid-3">
+        <div class="feat">
+          <div class="ico">◈</div>
+          <h3>多 agent 一屏</h3>
+          <p>DevEco Code、Hermes、Claude Code 用页签切换，会话列表与历史各自独立。</p>
+        </div>
+        <div class="feat">
+          <div class="ico">⇄</div>
+          <h3>多设备接入</h3>
+          <p>本机直接读，远程机器走 SSH。配置里加一行，就多一台可用设备。</p>
+        </div>
+        <div class="feat">
+          <div class="ico">✓</div>
+          <h3>手机上批权限</h3>
+          <p>agent 要访问项目外目录或执行命令时，卡片直接弹在聊天页：拒绝 / 始终允许 / 允许。</p>
+        </div>
+        <div class="feat">
+          <div class="ico">≈</div>
+          <h3>实时进度</h3>
+          <p>事件流推送思考与工具调用，最新消息底部有进度条；断线重连后自动补齐。</p>
+        </div>
+        <div class="feat">
+          <div class="ico">%</div>
+          <h3>额度看得见</h3>
+          <p>顶部常驻当日剩余额度，低于 10% 变红，长按可看总量与重置时间。</p>
+        </div>
+        <div class="feat">
+          <div class="ico">⌂</div>
+          <h3>本地优先</h3>
+          <p>网关不保存 API Key，不写 agent 数据；手机只拿可撤销、可过期的配对令牌。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arch">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Architecture</div>
+        <h2>手机是遥控器，不是运行环境</h2>
+        <p>AgentRemote 不把 agent 搬到手机，只在你和电脑之间加一层轻量网关。</p>
+      </div>
+      <div class="arch">
+        <div class="arch-card">
+          <div class="arch-row"><span class="pill phone">手机 PWA / APK</span><span class="arrow">→ HTTPS / SSE →</span><span class="pill gw">AgentRemote 网关</span></div>
+          <div class="arch-row"><span class="pill gw">网关</span><span class="arrow">→ 本地代理 →</span><span class="pill agent">deveco serve</span></div>
+          <div class="arch-row"><span class="pill gw">网关</span><span class="arrow">→ WebSocket →</span><span class="pill agent">hermes serve</span></div>
+          <div class="arch-row"><span class="pill gw">网关</span><span class="arrow">→ CLI / SSH →</span><span class="pill agent">claude（本机或远程）</span></div>
+          <div class="arch-note">上游口令、模型凭据与 agent 数据始终留在电脑；手机侧只有配对令牌。</div>
+        </div>
+        <div class="arch-card stack">
+          <div><span>网关</span><b>Node 22+ · 零依赖</b></div>
+          <div><span>手机端</span><b>无构建 PWA + WebView 壳</b></div>
+          <div><span>事件</span><b>SSE 广播 + 轮询兜底</b></div>
+          <div><span>远程节点</span><b>SSH 免密，只读或可发送</b></div>
+          <div><span>安装</span><b>浏览器打开即用 / APK 侧载</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="config">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Configuration</div>
+        <h2>agent 和设备，都写在配置里</h2>
+        <p>编辑 <code>config/agents.json</code>（不提交到仓库），重启网关即可生效；仓库里只放脱敏示例。</p>
+      </div>
+      <div class="arch">
+        <div class="arch-card">
+          <pre style="margin:0;overflow:auto;font-size:12.5px;line-height:1.6;color:#b9c6d6"><code>{
+  "agents": [
+    { "id": "deveco", "name": "DevEco Code", "type": "deveco" },
+    { "id": "claude", "name": "Claude Code", "type": "claude" }
+  ],
+  "devices": [
+    { "id": "local", "name": "本机", "type": "local" },
+    {
+      "id": "remote-1",
+      "name": "工作室台式机",
+      "type": "ssh",
+      "host": "192.0.2.10",
+      "user": "you",
+      "key": "~/.ssh/id_ed25519"
+    }
+  ]
+}</code></pre>
+        </div>
+        <div class="arch-card">
+          <div class="stack">
+            <div><span>agents[].type</span><b>deveco / hermes / claude</b></div>
+            <div><span>agents[].enabled</span><b>false 时隐藏页签</b></div>
+            <div><span>devices[].type</span><b>local / ssh</b></div>
+            <div><span>覆盖配置</span><b>--config 或 AGENT_REMOTE_CONFIG</b></div>
+          </div>
+          <div class="arch-note">真实 IP、用户名、私钥路径只存在于本地配置文件；示例里统一使用文档保留地址 192.0.2.x。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Quick start</div>
+        <h2>三步跑起来</h2>
+      </div>
+      <div class="grid-3">
+        <div class="feat">
+          <h3>1 · 启动网关</h3>
+          <pre style="margin:10px 0 0;overflow:auto;font-size:12.5px;color:#b9c6d6"><code>cd agent-remote
+cp config/agents.example.json config/agents.json
+npm start</code></pre>
+        </div>
+        <div class="feat">
+          <h3>2 · 手机打开</h3>
+          <p>同一局域网访问终端打印的地址，浏览器直接可用，也可以「添加到主屏幕」。</p>
+        </div>
+        <div class="feat">
+          <h3>3 · 可选 APK</h3>
+          <p>需要全屏 App 时，用 <code>scripts/build-apk.sh</code> 打包并侧载安装。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security">
+    <div class="wrap">
+      <div class="arch-card" style="padding:34px">
+        <div class="kicker">Security</div>
+        <h2 style="margin-top:8px">安全边界</h2>
+        <div class="grid-3" style="gap:24px;margin-top:8px">
+          <div>
+            <b>令牌可撤销</b>
+            <p style="color:var(--dim);font-size:14px;margin:6px 0 0">手机只持配对令牌，最多 8 个，可单独吊销或全部作废。</p>
+          </div>
+          <div>
+            <b>凭据不出电脑</b>
+            <p style="color:var(--dim);font-size:14px;margin:6px 0 0">上游口令、模型 API Key 不写入仓库、不下发手机、不落日志。</p>
+          </div>
+          <div>
+            <b>只读扫描</b>
+            <p style="color:var(--dim);font-size:14px;margin:6px 0 0">Claude Code 默认只读会话文件，只有发送指令时才调用本机 CLI。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;padding:30px 0 46px;color:var(--faint);font-size:13px;flex-wrap:wrap">
+    <span>AgentRemote · 开源 · 手机只做收发与控制</span>
+    <span>MIT License</span>
+  </div>
+</footer>
+
+</body>
+</html>

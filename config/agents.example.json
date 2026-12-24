@@ -1,0 +1,21 @@
+{
+  "agents": [
+    { "id": "deveco", "name": "DevEco Code", "type": "deveco", "enabled": true },
+    { "id": "hermes", "name": "Hermes", "type": "hermes", "enabled": true },
+    { "id": "claude", "name": "Claude Code", "type": "claude", "enabled": true }
+  ],
+  "devices": [
+    { "id": "local", "name": "本机", "type": "local" },
+    {
+      "id": "remote-1",
+      "name": "远程节点",
+      "type": "ssh",
+      "host": "192.0.2.10",
+      "user": "your-user",
+      "port": 22,
+      "key": "~/.ssh/id_ed25519",
+      "cli": "~/.local/bin/claude"
+    }
+  ],
+  "claudeCli": ""
+}

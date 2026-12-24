@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AgentRemote">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18222c" />
+      <stop offset="1" stop-color="#0b1116" />
+    </linearGradient>
+    <linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="150" y1="140" x2="380" y2="390">
+      <stop offset="0" stop-color="#5cf0a0" />
+      <stop offset="1" stop-color="#05a851" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+  <!-- 字符组合 >_A：线条版（_> 提示符 + Agent 首字母），三者线宽一致 -->
+  <g fill="none" stroke="url(#fg)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M81 184 L154 220 L81 257" />
+    <path d="M300 300 L365.5 140 L431 300" />
+    <path d="M320 252 H411" />
+  </g>
+  <rect x="198" y="353" width="87" height="24" rx="8" fill="url(#fg)" />
+</svg>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgentRemote · Logo 重做方案</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f14;
+    --card: #131a23;
+    --line: #1f2937;
+    --text: #e6edf3;
+    --dim: #8b98a8;
+    --faint: #5b6878;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 44px 24px 80px; }
+  h1 { font-size: 23px; margin: 0 0 6px; }
+  .sub { color: var(--dim); font-size: 14px; margin: 0 0 32px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .card > * { min-width: 0; }
+  .stage { display: flex; align-items: flex-end; gap: 26px; flex-wrap: wrap; }
+  .big { border-radius: 26px; display: block; }
+  .sizes { display: flex; align-items: flex-end; gap: 16px; }
+  .size { text-align: center; }
+  .size span { display: block; margin-top: 5px; font-size: 10.5px; color: var(--faint); }
+  .light { margin-top: 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .chip { border-radius: 11px; padding: 7px; display: grid; place-items: center; }
+  .chip.onLight { background: #fff; }
+  .chip.onDark { background: #0f1720; border: 1px solid #24313f; }
+  .light small { color: var(--faint); font-size: 11px; }
+  .home {
+    margin-top: 18px; display: flex; align-items: center; gap: 12px;
+    background: #0f1720; border: 1px solid #24313f; border-radius: 16px; padding: 14px 16px;
+  }
+  .app-icon { width: 54px; height: 54px; border-radius: 14px; overflow: hidden; flex: none; }
+  .app-icon svg { display: block; width: 100%; height: 100%; }
+  .home span { font-size: 12px; color: var(--dim); }
+  h3 { margin: 20px 0 5px; font-size: 15.5px; }
+  h3 em { font-style: normal; color: #3ddc84; font-weight: 600; margin-left: 8px; font-size: 12px; }
+  .card p { margin: 0; color: var(--dim); font-size: 13px; line-height: 1.7; }
+  .note { margin-top: 32px; color: var(--faint); font-size: 13px; line-height: 1.8; border-top: 1px solid var(--line); padding-top: 18px; }
+  .note b { color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AgentRemote · Logo 重做</h1>
+  <p class="sub">四个新方向，都不再使用信号弧，避免和 WiFi 混淆。每个方案给出 180 / 64 / 32 / 24 / 16px、浅色底与主屏效果。</p>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#18222c" />
+        <stop offset="1" stop-color="#0b1116" />
+      </linearGradient>
+      <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="400" y2="400">
+        <stop offset="0" stop-color="#5cf0a0" />
+        <stop offset="1" stop-color="#07c160" />
+      </linearGradient>
+      <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="150" y1="140" x2="380" y2="390">
+        <stop offset="0" stop-color="#5cf0a0" />
+        <stop offset="1" stop-color="#05a851" />
+      </linearGradient>
+      <marker id="tip" viewBox="0 0 10 10" refX="6.2" refY="5" markerWidth="1.15" markerHeight="1.15" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="#3ddc84" />
+      </marker>
+
+      <!-- 1 双向收发 -->
+      <symbol id="swap" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="url(#bgDark)" />
+        <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M130 190 H330" stroke="url(#g1)" stroke-width="46" />
+          <path d="M376 190 L326 167 L326 213 Z" fill="#3ddc84" />
+          <path d="M382 322 H182" stroke="url(#g1)" stroke-width="46" />
+          <path d="M136 322 L186 299 L186 345 Z" fill="#3ddc84" />
+        </g>
+      </symbol>
+      <symbol id="swapLight" viewBox="0 0 512 512">
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M130 190 H330" stroke="#04994b" stroke-width="46" />
+          <path d="M376 190 L326 167 L326 213 Z" fill="#04994b" />
+          <path d="M382 322 H182" stroke="#07c160" stroke-width="46" />
+          <path d="M136 322 L186 299 L186 345 Z" fill="#07c160" />
+        </g>
+      </symbol>
+
+      <!-- 2 手机里的终端 -->
+      <symbol id="phone" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="url(#bgDark)" />
+        <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+        <g fill="none" stroke="url(#g2)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M81 184 L154 220 L81 257" />
+          <path d="M300 300 L365.5 140 L431 300" />
+          <path d="M320 252 H411" />
+        </g>
+        <rect x="198" y="353" width="87" height="24" rx="8" fill="url(#g2)" />
+      </symbol>
+      <symbol id="phoneLight" viewBox="0 0 512 512">
+        <g fill="none" stroke="#07c160" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M81 184 L154 220 L81 257" />
+          <path d="M300 300 L365.5 140 L431 300" />
+          <path d="M320 252 H411" />
+        </g>
+        <rect x="198" y="353" width="87" height="24" rx="8" fill="#07c160" />
+      </symbol>
+
+      <!-- 3 中继 -->
+      <symbol id="relay" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="url(#bgDark)" />
+        <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+        <circle cx="146" cy="256" r="30" fill="#3ddc84" />
+        <g fill="none" stroke="#07c160" stroke-linecap="round">
+          <path d="M218.4 183.6 A96 96 0 0 1 218.4 328.4" stroke-width="40" stroke-opacity="0.95" />
+          <path d="M254 138.8 A144 144 0 0 1 254 373.2" stroke-width="36" stroke-opacity="0.6" />
+          <path d="M289.6 94 A192 192 0 0 1 289.6 418" stroke-width="32" stroke-opacity="0.3" />
+        </g>
+      </symbol>
+      <symbol id="relayLight" viewBox="0 0 512 512">
+        <circle cx="146" cy="256" r="30" fill="#04994b" />
+        <g fill="none" stroke="#07c160" stroke-linecap="round">
+          <path d="M218.4 183.6 A96 96 0 0 1 218.4 328.4" stroke-width="40" stroke-opacity="1" />
+          <path d="M254 138.8 A144 144 0 0 1 254 373.2" stroke-width="36" stroke-opacity="0.62" />
+          <path d="M289.6 94 A192 192 0 0 1 289.6 418" stroke-width="32" stroke-opacity="0.32" />
+        </g>
+      </symbol>
+
+      <!-- 4 A 字标 -->
+      <symbol id="letterA" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="url(#bgDark)" />
+        <rect x="1" y="1" width="510" height="510" rx="111" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+        <g fill="none" stroke="url(#g1)" stroke-linecap="round" stroke-linejoin="round" stroke-width="46">
+          <path d="M132 380 L214 148 L296 380" />
+          <path d="M170 300 H258" />
+          <path d="M330 380 H392" />
+        </g>
+      </symbol>
+      <symbol id="letterALight" viewBox="0 0 512 512">
+        <g fill="none" stroke="#04994b" stroke-linecap="round" stroke-linejoin="round" stroke-width="46">
+          <path d="M132 380 L214 148 L296 380" />
+          <path d="M170 300 H258" />
+          <path d="M330 380 H392" />
+        </g>
+      </symbol>
+
+      <marker id="tipLight" viewBox="0 0 10 10" refX="6.2" refY="5" markerWidth="1.15" markerHeight="1.15" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="#07c160" />
+      </marker>
+    </defs>
+  </svg>
+
+  <div class="grid">
+    <article class="card">
+      <div class="stage">
+        <svg class="big" width="180" height="180" aria-label="方案 1"><use href="#swap" /></svg>
+        <div class="sizes">
+          <div class="size"><svg width="64" height="64"><use href="#swap" /></svg><span>64</span></div>
+          <div class="size"><svg width="32" height="32"><use href="#swap" /></svg><span>32</span></div>
+          <div class="size"><svg width="24" height="24"><use href="#swap" /></svg><span>24</span></div>
+          <div class="size"><svg width="16" height="16"><use href="#swap" /></svg><span>16</span></div>
+        </div>
+      </div>
+      <div class="light">
+        <div class="chip onLight"><svg width="38" height="38"><use href="#swapLight" /></svg></div>
+        <small>浅色底</small>
+        <div class="chip onDark"><svg width="38" height="38"><use href="#swap" /></svg></div>
+        <small>深色底</small>
+      </div>
+      <div class="home">
+        <div class="app-icon"><svg><use href="#swap" /></svg></div>
+        <span>主屏效果 · 双向收发</span>
+      </div>
+      <h3>1 · 双向收发<em>推荐</em></h3>
+      <p>一上一下两条粗箭头，方向相反：手机发出指令、电脑回传结果。没有多余元素，16px 仍能看出是双向。</p>
+    </article>
+
+    <article class="card">
+      <div class="stage">
+        <svg class="big" width="180" height="180" aria-label="方案 2"><use href="#phone" /></svg>
+        <div class="sizes">
+          <div class="size"><svg width="64" height="64"><use href="#phone" /></svg><span>64</span></div>
+          <div class="size"><svg width="32" height="32"><use href="#phone" /></svg><span>32</span></div>
+          <div class="size"><svg width="24" height="24"><use href="#phone" /></svg><span>24</span></div>
+          <div class="size"><svg width="16" height="16"><use href="#phone" /></svg><span>16</span></div>
+        </div>
+      </div>
+      <div class="light">
+        <div class="chip onLight"><svg width="38" height="38"><use href="#phoneLight" /></svg></div>
+        <small>浅色底</small>
+        <div class="chip onDark"><svg width="38" height="38"><use href="#phone" /></svg></div>
+        <small>深色底</small>
+      </div>
+      <div class="home">
+        <div class="app-icon"><svg><use href="#phone" /></svg></div>
+        <span>主屏效果 · 手机 A 字标</span>
+      </div>
+      <h3>2 · 手机里的 A 字标</h3>
+      <p>手机轮廓里放几何 A 加一小段光标横线：Agent 的首字母加终端光标。24px 以下边框会变细。</p>
+    </article>
+
+    <article class="card">
+      <div class="stage">
+        <svg class="big" width="180" height="180" aria-label="方案 3"><use href="#relay" /></svg>
+        <div class="sizes">
+          <div class="size"><svg width="64" height="64"><use href="#relay" /></svg><span>64</span></div>
+          <div class="size"><svg width="32" height="32"><use href="#relay" /></svg><span>32</span></div>
+          <div class="size"><svg width="24" height="24"><use href="#relay" /></svg><span>24</span></div>
+          <div class="size"><svg width="16" height="16"><use href="#relay" /></svg><span>16</span></div>
+        </div>
+      </div>
+      <div class="light">
+        <div class="chip onLight"><svg width="38" height="38"><use href="#relayLight" /></svg></div>
+        <small>浅色底</small>
+        <div class="chip onDark"><svg width="38" height="38"><use href="#relay" /></svg></div>
+        <small>深色底</small>
+      </div>
+      <div class="home">
+        <div class="app-icon"><svg><use href="#relay" /></svg></div>
+        <span>主屏效果 · 中继</span>
+      </div>
+      <h3>3 · 中继</h3>
+      <p>一个点加三道渐隐的弧：指令从电脑发出，手机接住。比信号图标更像「转发」，但右侧三道弧在小尺寸会糊成一条。</p>
+    </article>
+
+    <article class="card">
+      <div class="stage">
+        <svg class="big" width="180" height="180" aria-label="方案 4"><use href="#letterA" /></svg>
+        <div class="sizes">
+          <div class="size"><svg width="64" height="64"><use href="#letterA" /></svg><span>64</span></div>
+          <div class="size"><svg width="32" height="32"><use href="#letterA" /></svg><span>32</span></div>
+          <div class="size"><svg width="24" height="24"><use href="#letterA" /></svg><span>24</span></div>
+          <div class="size"><svg width="16" height="16"><use href="#letterA" /></svg><span>16</span></div>
+        </div>
+      </div>
+      <div class="light">
+        <div class="chip onLight"><svg width="38" height="38"><use href="#letterALight" /></svg></div>
+        <small>浅色底</small>
+        <div class="chip onDark"><svg width="38" height="38"><use href="#letterA" /></svg></div>
+        <small>深色底</small>
+      </div>
+      <div class="home">
+        <div class="app-icon"><svg><use href="#letterA" /></svg></div>
+        <span>主屏效果 · A 字标</span>
+      </div>
+      <h3>4 · A 字标</h3>
+      <p>几何 A 加一条下划线，把「Agent」和终端光标合在一起。缩到 16px 最清楚，但功能语义最弱，靠名字解释。</p>
+    </article>
+  </div>
+
+  <p class="note">
+    <b>选定后</b>：导出 SVG 源文件，重生成 192 / 512 图标与 Android launcher，顶栏标记与 APK 一起换。<br />
+    <b>想调</b>：可以直接说「方案 1 的箭头再短一点」「换个蓝色」这类具体要求。
+  </p>
+</div>
+</body>
+</html>

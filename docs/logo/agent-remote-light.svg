@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AgentRemote">
+  <!-- 透明底、品牌绿版本：用于浅色背景 -->
+  <g fill="none" stroke="#07c160" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M81 184 L154 220 L81 257" />
+    <path d="M300 300 L365.5 140 L431 300" />
+    <path d="M320 252 H411" />
+  </g>
+  <rect x="198" y="353" width="87" height="24" rx="8" fill="#07c160" />
+</svg>
