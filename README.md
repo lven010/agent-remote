@@ -2,134 +2,136 @@
 
 # AgentRemote
 
-**把电脑上的 AI 编程 agent 装进口袋**
+**Put the AI coding agents that run on your computer in your pocket.**
 
-手机只做收发与控制，agent 仍在你的电脑上运行。
+The phone is only a remote control — the agent keeps running on your computer.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-07c160.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A522-339933.svg)](https://nodejs.org)
-[![Platform](https://img.shields.io/badge/platform-Web%20%C2%B7%20Android-1f6feb.svg)](#安装)
+[![Platform](https://img.shields.io/badge/platform-Web%20%C2%B7%20Android-1f6feb.svg)](#installation)
 [![PRs](https://img.shields.io/badge/PRs-welcome-07c160.svg)](https://github.com/lven010/agent-remote)
 [![CI](https://github.com/lven010/agent-remote/actions/workflows/ci.yml/badge.svg)](https://github.com/lven010/agent-remote/actions/workflows/ci.yml)
 
 </div>
 
+<p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
+
 <p align="center">
-  <img src="docs/images/screenshot-list.png" width="300" alt="会话列表：多 agent 页签与多设备切换" />
-  <img src="docs/images/screenshot-chat.png" width="300" alt="聊天页：流式回复、思考过程与审批" />
+  <img src="docs/images/screenshot-list.png" width="300" alt="Session list: multi-agent tabs and device switcher" />
+  <img src="docs/images/screenshot-chat.png" width="300" alt="Chat view: streaming replies, thinking process and approvals" />
 </p>
 
-<p align="center"><sub>左：多 agent 页签与设备切换　右：聊天、思考过程与流式进度</sub></p>
+<p align="center"><sub>Left: agent tabs and device switching · Right: chat, thinking process and live progress</sub></p>
 
 ---
 
-## 为什么
+## Why
 
-长任务跑在电脑上，人却离开了键盘。AgentRemote 给你一个手机端控制台：
+Long-running tasks stay on the computer while you walk away from the keyboard. AgentRemote gives you a mobile console:
 
-- 看会话列表、聊天记录、思考过程与工具调用
-- 发指令、批权限、中断任务
-- 顶部随时看到剩余额度
+- Browse sessions, chat history, thinking process and tool calls
+- Send instructions, approve permissions, abort tasks
+- Always see the remaining quota at the top
 
-**它不是把 agent 搬到手机**：网关只负责代理与转发，模型调用和代码执行仍在你自己的电脑上。
+**It does not move the agent to your phone**: the gateway only proxies traffic — model calls and code execution still happen on your own computer.
 
-## 子代理不再是黑盒
+## Subagents are no longer a black box
 
-把 `claude` 当子代理调用时，任务跑在独立进程里，主会话只留下一句结论：它读了哪些文件、跑了哪些命令、在哪一步卡住，全看不到。
+When `claude` is used as a subagent, the task runs in its own process and the main session only gets a final one-line conclusion: which files it read, which commands it ran, where it got stuck — all invisible.
 
-AgentRemote 把子代理会话当成一等会话列出来：
+AgentRemote lists subagent sessions as first-class sessions:
 
 <p align="center">
-  <img src="docs/images/screenshot-subagent.png" width="300" alt="子代理会话：思考过程、工具调用与「子代理」标记" />
+  <img src="docs/images/screenshot-subagent.png" width="300" alt="Subagent session: thinking process, tool calls and the subagent badge" />
 </p>
 
-- 会话列表直接列出 `subagents/agent-*.jsonl`，带「子代理」标签，和主会话分开
-- 点进去是完整时间线：思考过程、每一次工具调用（Bash / Read / Edit）、参数与结果摘要
-- 子代理会话只读：不会误在子会话里续写，要接着做就回主会话
-- 一条消息、一个页签的代价，不需要改 agent 本身
+- The session list shows `subagents/agent-*.jsonl` directly, tagged as subagents, kept separate from main sessions
+- Opening one shows the full timeline: reasoning, every tool call (Bash / Read / Edit), arguments and result summaries
+- Subagent sessions are read-only: you can't accidentally continue writing inside them; go back to the main session for that
+- Costs one message and one tab — no changes to the agent itself required
 
-## 特性
+## Features
 
 | | |
 |---|---|
-| **多 agent 一屏** | DevEco Code、Hermes、Claude Code 用页签切换，会话与历史各自独立 |
-| **子代理可见** | Claude Code 的子代理会话单独列出，思考与工具调用逐条可查 |
-| **多设备接入** | 本机直接读；远程机器走免密 SSH，只读或可发送 |
-| **手机上批权限** | 访问项目外目录、执行命令时，卡片直接弹在聊天页：拒绝 / 始终允许 / 允许 |
-| **实时进度** | SSE 推送思考与工具调用，最新消息底部有进度条，断线重连后自动补齐 |
-| **额度可见** | 顶部常驻当日剩余额度，低于 10% 变红 |
-| **本地优先** | 不保存模型 API Key，不写 agent 数据；手机只持可撤销的配对令牌 |
-| **两种安装** | 浏览器打开即用的 PWA，或 WebView 壳打包的 APK |
+| **Multiple agents, one screen** | DevEco Code, Hermes and Claude Code in tabs, with independent sessions and histories |
+| **Visible subagents** | Claude Code subagent sessions listed separately, reasoning and tool calls inspectable one by one |
+| **Multiple devices** | Local machine read directly; remote machines over key-based SSH, read-only or writable |
+| **Approve on the phone** | Permission prompts appear inline in the chat: reject / always allow / allow |
+| **Live progress** | SSE pushes reasoning and tool calls; progress bar under the latest message; state backfilled after reconnect |
+| **Quota visible** | Remaining daily quota pinned at the top, turns red below 10% |
+| **Local-first** | No model API keys stored, no agent data written; the phone only holds a revocable pairing token |
+| **Two install options** | A PWA that works from the browser, or an APK built as a WebView shell |
 
-## 架构
+## Architecture
 
 ```mermaid
 flowchart LR
-  Phone["手机 PWA / APK"] -->|"HTTPS + SSE"| GW["AgentRemote 网关"]
-  GW -->|"本地代理"| DevEco["DevEco Code<br/>deveco serve"]
+  Phone["Phone PWA / APK"] -->|"HTTPS + SSE"| GW["AgentRemote gateway"]
+  GW -->|"local proxy"| DevEco["DevEco Code<br/>deveco serve"]
   GW -->|"WebSocket"| Hermes["Hermes<br/>hermes serve"]
-  GW -->|"CLI"| Claude["Claude Code<br/>本机"]
-  GW -->|"SSH"| Remote["Claude Code<br/>远程设备"]
+  GW -->|"CLI"| Claude["Claude Code<br/>local"]
+  GW -->|"SSH"| Remote["Claude Code<br/>remote device"]
 ```
 
-- 网关：Node 22+，零依赖，托管 PWA 并把请求代理给各 agent
-- 事件：网关统一订阅上游再广播，多台手机同时在线都能收到
-- 令牌：手机只持配对令牌；上游口令与模型凭据不出电脑
+- Gateway: Node 22+, zero dependencies, serves the PWA and proxies requests to each agent
+- Events: the gateway subscribes upstream once and broadcasts, so multiple phones receive updates together
+- Tokens: the phone only holds a pairing token; upstream passwords and model credentials never leave the computer
 
-### 统一消息结构
+### Unified message shape
 
-三个平台各有自己的转换器，输出同一种消息结构；`server/message-shape.mjs` 是这套结构的唯一真源。
+Each platform has its own converter, but all output the same message structure; `server/message-shape.mjs` is the single source of truth.
 
-| 平台 | 转换器 |
+| Platform | Converter |
 |---|---|
-| DevEco（OpenCode） | `server/routes.mjs` 的 `normalizeSessionList` / `normalizeMessageList` |
-| Hermes | `server/hermes.mjs` 的 `toSession` / `toMessage` |
-| Claude Code | `server/claude.mjs` 的 `toSession` / `parse` |
+| DevEco (OpenCode) | `normalizeSessionList` / `normalizeMessageList` in `server/routes.mjs` |
+| Hermes | `toSession` / `toMessage` in `server/hermes.mjs` |
+| Claude Code | `toSession` / `parse` in `server/claude.mjs` |
 
-消息统一为 `{ id, role, type, created, completed, parts[], text }`，parts 的规范类型是 `text / reasoning / tool`；前端再用 `segmentsFromParts` 折成渲染片段。`test/shape.test.mjs` 用三端 fixture 做契约测试，字段改名漏改一处就会失败。
+Messages are normalized to `{ id, role, type, created, completed, parts[], text }`, where canonical part types are `text / reasoning / tool`; the frontend folds them into renderable segments via `segmentsFromParts`. `test/shape.test.mjs` runs contract tests against fixtures from all three platforms — rename a field in one place and the test fails.
 
-## 安装
+## Installation
 
-### 前置条件
+### Prerequisites
 
 - Node.js ≥ 22
-- 电脑上已装好 DevEco Code，且 `deveco serve` 在跑（默认 `127.0.0.1:4096`）
-- **设置上游口令**（不设置网关会报 `UPSTREAM_PASSWORD_MISSING`）：
+- DevEco Code installed on the computer, with `deveco serve` running (default `127.0.0.1:4096`)
+- **Set the upstream password** (without it the gateway exits with `UPSTREAM_PASSWORD_MISSING`):
 
 ```bash
-export DEVECO_SERVER_PASSWORD="<deveco serve 的口令>"   # Windows PowerShell: $env:DEVECO_SERVER_PASSWORD="..."
+export DEVECO_SERVER_PASSWORD="<password of deveco serve>"   # Windows PowerShell: $env:DEVECO_SERVER_PASSWORD="..."
 ```
 
-- 手机与电脑连同一个局域网
-- 可选：Hermes / Claude Code 未安装不影响启动，只是对应页签不可用
+- Phone and computer on the same LAN
+- Optional: Hermes / Claude Code may be missing — the gateway still starts, only their tabs are unavailable
 
-### 从源码运行
+### Run from source
 
 ```bash
 git clone https://github.com/lven010/agent-remote.git
 cd agent-remote
-cp config/agents.example.json config/agents.json   # 按需修改
+cp config/agents.example.json config/agents.json   # edit as needed
 npm start
 ```
 
-终端会打印手机访问地址。手机与电脑在同一局域网时，浏览器直接打开即可，也可以「添加到主屏幕」。
+The terminal prints the address for your phone. When both devices share a LAN, just open it in a browser, or "Add to Home Screen".
 
-> `npm start` 带 `--no-pairing`（手机打开即连，适合家里/公司局域网）。想每次都要配对码，用 `npm run start:plain`。
+> `npm start` includes `--no-pairing` (phone connects immediately; fine for home/office LANs). Use `npm run start:plain` if you want a pairing code every time.
 
-### 打包 APK（可选）
+### Build the APK (optional)
 
 ```bash
 ANDROID_SDK=/path/to/android-sdk ./scripts/build-apk.sh
-# 产物：android-app/dist/agent-remote.apk
+# output: android-app/dist/agent-remote.apk
 ```
 
-APK 是 WebView 壳：页面从网关远程加载，改网页不必重装 APK。
+The APK is a WebView shell: pages load remotely from the gateway, so web changes do not require reinstalling the app.
 
-签名口令从环境变量 `AGENT_REMOTE_KS_PASS` 读取；未设置且密钥库不存在时脚本会随机生成，并写入 `android-app/keystore/agent-remote.pass`（该目录不入库，请自行备份——丢了就只能重新签名）。
+The signing password is read from `AGENT_REMOTE_KS_PASS`; if unset and the keystore does not exist, the script generates a random one and writes it to `android-app/keystore/agent-remote.pass` (that directory is not committed — back it up yourself; losing it means re-signing).
 
-## 配置
+## Configuration
 
-`config/agents.json`（不提交到仓库，仓库里只有 `agents.example.json`）：
+`config/agents.json` (not committed; the repository only ships `agents.example.json`):
 
 ```json
 {
@@ -155,103 +157,103 @@ APK 是 WebView 壳：页面从网关远程加载，改网页不必重装 APK。
 }
 ```
 
-- `agents[].type`：`deveco` / `hermes` / `claude`
-- `agents[].enabled: false`：隐藏该页签
-- `devices[].type`：`local` 或 `ssh`；`ssh` 设备用于 Claude Code 的远程节点
-- `claudeCli`：本机 Claude Code CLI 路径（可选）。只写在本机这份配置里，仓库只有空值示例；不填则按 PATH / 常见安装位置自动探测
-- 覆盖路径：`--config <file>` 或环境变量 `AGENT_REMOTE_CONFIG`
+- `agents[].type`: `deveco` / `hermes` / `claude`
+- `agents[].enabled: false`: hide that tab
+- `devices[].type`: `local` or `ssh`; `ssh` devices provide remote Claude Code nodes
+- `claudeCli`: path to the local Claude Code CLI (optional). Only fill it in on your own copy — the repository example stays empty; when empty, detection falls back to PATH and common install locations
+- Override the path: `--config <file>` or the `AGENT_REMOTE_CONFIG` environment variable
 
-常用启动参数：
+Common startup flags:
 
-| 参数 | 说明 | 默认 |
+| Flag | Description | Default |
 |---|---|---|
-| `--port` | 监听端口 | `8787` |
-| `--host` | 监听地址 | `0.0.0.0` |
-| `--upstream` | DevEco Code 上游地址 | `http://127.0.0.1:4096` |
-| `--config` | agent/设备配置文件 | `config/agents.json` |
-| `--no-pairing` | 关闭配对码，手机打开即连 | `npm start` 脚本已带；直连 `server/index.mjs` 时开启 |
-| `--announce` | 启动横幅推荐的局域网地址 | 无 |
+| `--port` | Listen port | `8787` |
+| `--host` | Listen address | `0.0.0.0` |
+| `--upstream` | DevEco Code upstream URL | `http://127.0.0.1:4096` |
+| `--config` | Agent/device config file | `config/agents.json` |
+| `--no-pairing` | Disable pairing codes; the phone connects immediately | included in the `npm start` script; enabled when invoking `server/index.mjs` directly |
+| `--announce` | LAN address advertised in the startup banner | none |
 
-## 支持的后端
+## Supported backends
 
 <details>
 <summary><b>DevEco Code</b></summary>
 
-网关把请求代理给本机 `deveco serve`（默认 `127.0.0.1:4096`），会话与消息来自它的 SQLite 库。
+The gateway proxies requests to the local `deveco serve` (default `127.0.0.1:4096`); sessions and messages come from its SQLite database.
 
 </details>
 
 <details>
 <summary><b>Hermes</b></summary>
 
-读取本机 `~/.hermes/state.db`（只读）；`--hermes-ws` 指向 `hermes serve` 时可从手机发指令。
+Reads the local `~/.hermes/state.db` (read-only); point `--hermes-ws` at `hermes serve` to send instructions from the phone.
 
 </details>
 
 <details>
 <summary><b>Claude Code</b></summary>
 
-读取本机 `~/.claude/projects/<项目>/<sessionId>.jsonl`。
+Reads `~/.claude/projects/<project>/<sessionId>.jsonl` on this machine.
 
-- 只读展示文本、思考与工具调用
-- 子代理会话（`~/.claude/projects/<项目>/<sessionId>/subagents/agent-*.jsonl`）单独列出并标记「子代理」，不会和主会话混在一条流里
-- 发送需要本机 `claude` CLI，按 `--claude-cli` > `config/agents.json` 的 `claudeCli` > 自动探测（PATH、`~/.claude/local`、npm 全局目录）的顺序解析；也可用环境变量 `CLAUDE_CLI` 指定
-- 发送方式：`claude -p "<文本>" --resume <id> --output-format text`，同步等待，最长 180 秒
-- 远程设备：通过 SSH 读取同一路径；远程有 `~/.local/bin/claude` 时同样支持发送
+- Displays text, reasoning and tool calls read-only
+- Subagent sessions (`~/.claude/projects/<project>/<sessionId>/subagents/agent-*.jsonl`) are listed separately and tagged, never mixed into the main stream
+- Sending requires the local `claude` CLI, resolved in order: `--claude-cli` > `claudeCli` in `config/agents.json` > auto-detection (PATH, `~/.claude/local`, npm global directory); you can also set `CLAUDE_CLI`
+- Send mode: `claude -p "<text>" --resume <id> --output-format text`, synchronous, up to 180 seconds
+- Remote devices: the same path is read over SSH; sending works there too when `~/.local/bin/claude` exists
 
 </details>
 
-## 安全边界
+## Security boundaries
 
-- 手机只持有可撤销、可过期的配对令牌（最多 8 个）
-- 上游口令与模型凭据只存在于网关进程或电脑本机，不下发手机、不写日志
-- Claude Code 默认只读扫描会话文件，发送时才调用 CLI
-- 远程设备依赖免密 SSH，请自行管理密钥与访问范围
-- 默认关闭配对码仅建议在可信网络（局域网 / ZeroTier / 家庭 WiFi）使用；公共网络请开启 `--pairing`
-- `/__gw/info` 在鉴权之前返回，同局域网可拿到主机名、上游地址与令牌数量（用于手机配对页自检）；不需要配对码的场景下它仍在，介意的话把监听地址限制到内网网卡
-- 仓库自带安全门禁：`npm run gate` 检查硬编码地址、密钥、绝对路径与凭据目录，也拦截探测、抓取、外发类代码；CI 强制通过，规则见 [docs/gate.md](docs/gate.md)
+- The phone only holds revocable, expiring pairing tokens (at most 8)
+- Upstream passwords and model credentials exist only in the gateway process or on the computer — never sent to the phone, never logged
+- Claude Code session files are scanned read-only; the CLI is invoked only when sending
+- Remote devices rely on key-based SSH — manage your keys and access scope yourself
+- Leaving pairing disabled is recommended only on trusted networks (LAN / ZeroTier / home WiFi); on public networks enable `--pairing`
+- `/__gw/info` responds before authentication, so anyone on the same LAN can read the hostname, upstream URL and token count (it powers the phone's pre-pairing self-check); if that bothers you, bind the listener to an internal interface
+- The repository ships a security gate: `npm run gate` rejects hardcoded addresses, secrets, absolute paths and credential directories, plus scanning/scraping/exfiltration code; CI enforces it — rules in [docs/gate.md](docs/gate.md)
 
-## 故障排查
+## Troubleshooting
 
-启动时终端会打印「环境检查」三行，大部分问题先看那里：
+At startup the terminal prints three "environment check" lines — look there first:
 
-| 现象 | 原因 | 处理 |
+| Symptom | Cause | Fix |
 |---|---|---|
-| 启动即报 `UPSTREAM_PASSWORD_MISSING` | 没设上游口令 | `export DEVECO_SERVER_PASSWORD=...`（PowerShell：`$env:DEVECO_SERVER_PASSWORD="..."`） |
-| `agent 配置 : ...（未找到，用内置默认）` | 缺 `config/agents.json` | `cp config/agents.example.json config/agents.json`；远程设备只在这份配置里加 |
-| `Claude CLI : 未找到` | PATH 与常见安装位置里没有 claude | 启动加 `--claude-cli <路径>`，或在本机配置的 `claudeCli` 填路径 |
-| 手机上节点显示「只读」 | 远程节点连不上，或远端没装 claude CLI | 检查 SSH 免密与远端 `~/.local/bin/claude` |
-| Hermes 页签提示找不到会话库 | 本机没运行过 hermes | 先跑一次 hermes，生成 `~/.hermes/state.db` |
-| 手机打不开页面 | 不在同一局域网 / 端口被占用 | 以横幅打印的地址为准；必要时 `--port` 换端口 |
-| 配对码过期 | 有效期 10 分钟 | 手机设置页「生成新配对码」，或重启网关 |
+| `UPSTREAM_PASSWORD_MISSING` on startup | No upstream password set | `export DEVECO_SERVER_PASSWORD=...` (PowerShell: `$env:DEVECO_SERVER_PASSWORD="..."`) |
+| `agent 配置 : ...（未找到，用内置默认）` | `config/agents.json` missing | `cp config/agents.example.json config/agents.json`; remote devices are only added in that file |
+| `Claude CLI : 未找到` | `claude` not found on PATH or in common locations | Start with `--claude-cli <path>`, or fill `claudeCli` in your local config |
+| A node shows "只读" (read-only) on the phone | Remote node unreachable, or no claude CLI on it | Check key-based SSH and `~/.local/bin/claude` on the remote side |
+| Hermes tab says the session database is missing | hermes has never run on this machine | Run hermes once to create `~/.hermes/state.db` |
+| The phone cannot open the page | Different LAN / port in use | Use the address printed in the banner; change `--port` if needed |
+| Pairing code expired | 10-minute validity | Generate a new code from the phone's settings page, or restart the gateway |
 
-## 开发
+## Development
 
 ```bash
-npm test          # 安全门禁 + 配对/令牌、代理与 SSE、端到端冒烟
-npm run gate      # 只跑安全门禁
-npm run stamp     # 改完 web/ 后给模块 import 打版本戳
-npm run icons     # 按 docs/logo 几何重出全部图标 PNG（web 两档 + 安卓五档）
+npm test          # security gate + pairing/token, proxy/SSE and end-to-end smoke tests
+npm run gate      # security gate only
+npm run stamp     # bump module import version stamps after editing web/
+npm run icons     # regenerate all icon PNGs (web 2 sizes + Android 5 densities)
 ```
 
-> `scripts/make-icons.py` 只是转调 `scripts/make-icons.mjs` 的兼容入口，需要本机同时有 python 和 node；一般直接用 `npm run icons` 即可。
+> `scripts/make-icons.py` is only a thin shim that shells out to `scripts/make-icons.mjs`; it needs both python and node locally. Usually just use `npm run icons`.
 
-发版约定：`package.json` 的 `version` 与安卓 `versionName` 保持一致，每次发版 `versionCode` +1，变更写入 [CHANGELOG.md](CHANGELOG.md)。协作细节见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+Release conventions: keep `version` in `package.json` aligned with Android `versionName`, bump `versionCode` on every release, and record changes in [CHANGELOG.md](CHANGELOG.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for collaboration details.
 
-目录：
+Layout:
 
 ```
 agent-remote/
-├── server/        网关：config / app-config / auth / proxy / routes / static / hub / claude / claude-remote
-├── web/           PWA：index.html / app.css / sw.js / src/{state,api,segments,views,ui}
-├── android-app/   WebView 壳
-├── config/        agents.example.json（仓库）/ agents.json（本地，忽略）
+├── server/        gateway: config / app-config / auth / proxy / routes / static / hub / claude / claude-remote
+├── web/           PWA: index.html / app.css / sw.js / src/{state,api,segments,views,ui}
+├── android-app/   WebView shell
+├── config/        agents.example.json (repo) / agents.json (local, ignored)
 ├── scripts/       stamp.mjs / build-apk.sh / make-icons.py / gate.mjs
-├── docs/          介绍页、截图与 logo 源文件（docs/logo/*.svg）
+├── docs/          landing page, screenshots and logo sources (docs/logo/*.svg)
 ├── test/          auth / proxy / hermes / smoke
-├── .github/      CI 工作流与 Issue/PR 模板
-├── CONTRIBUTING.md  协作与提交约定
-└── CHANGELOG.md     变更记录
+├── .github/       CI workflow and Issue/PR templates
+├── CONTRIBUTING.md  contribution and commit conventions
+└── CHANGELOG.md     changelog
 ```
 
 ## License
