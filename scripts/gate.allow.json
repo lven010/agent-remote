@@ -13,6 +13,9 @@
     "README.md": [
       "no-credential-path"
     ],
+    "README.zh-CN.md": [
+      "no-credential-path"
+    ],
     "docs/index.html": [
       "no-credential-path"
     ],
@@ -31,6 +34,7 @@
     "server/app-config.mjs": "读取用户配置里的 SSH key 路径字段，用于建立连接",
     "config/agents.example.json": "配置示例，展示 key 字段应填什么",
     "README.md": "配置文档，示例值与代码行为无关",
+    "README.zh-CN.md": "中文配置文档，示例值与代码行为无关",
     "docs/index.html": "介绍页里的配置示例，与运行代码无关",
     "web/landing.html": "介绍页里的配置示例，与运行代码无关",
     "test/gate.test.mjs": "门禁自测文件：绝对路径、默认账号、爬取与 eval 都是刻意构造的违规样本，且样本在运行时拼接，不会执行"
