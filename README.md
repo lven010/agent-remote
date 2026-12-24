@@ -14,6 +14,10 @@ The phone is only a remote control — the agent keeps running on your computer.
 
 </div>
 
+<p align="center">
+  <img src="docs/logo/agent-remote.svg" width="128" alt="AgentRemote logo" />
+</p>
+
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
 <p align="center">
