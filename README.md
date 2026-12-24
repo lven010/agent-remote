@@ -230,7 +230,12 @@ APK 是 WebView 壳：页面从网关远程加载，改网页不必重装 APK。
 npm test          # 安全门禁 + 配对/令牌、代理与 SSE、端到端冒烟
 npm run gate      # 只跑安全门禁
 npm run stamp     # 改完 web/ 后给模块 import 打版本戳
+npm run icons     # 按 docs/logo 几何重出全部图标 PNG（web 两档 + 安卓五档）
 ```
+
+> `scripts/make-icons.py` 只是转调 `scripts/make-icons.mjs` 的兼容入口，需要本机同时有 python 和 node；一般直接用 `npm run icons` 即可。
+
+发版约定：`package.json` 的 `version` 与安卓 `versionName` 保持一致，每次发版 `versionCode` +1，变更写入 [CHANGELOG.md](CHANGELOG.md)。协作细节见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 目录：
 
@@ -242,7 +247,10 @@ agent-remote/
 ├── config/        agents.example.json（仓库）/ agents.json（本地，忽略）
 ├── scripts/       stamp.mjs / build-apk.sh / make-icons.py / gate.mjs
 ├── docs/          介绍页、截图与 logo 源文件（docs/logo/*.svg）
-└── test/          auth / proxy / hermes / smoke
+├── test/          auth / proxy / hermes / smoke
+├── .github/      CI 工作流与 Issue/PR 模板
+├── CONTRIBUTING.md  协作与提交约定
+└── CHANGELOG.md     变更记录
 ```
 
 ## License

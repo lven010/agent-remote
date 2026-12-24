@@ -1,0 +1,8 @@
+# 统一行尾与二进制类型（与 CONTRIBUTING 约定一致：文本 CRLF、UTF-8）
+* text=auto eol=crlf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.apk binary
+*.jks binary
